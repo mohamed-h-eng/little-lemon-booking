@@ -1,23 +1,37 @@
-import logo from './logo.svg';
+import React, { useState } from 'react';
+import BookingForm from './components/BookingForm';
+import ConfirmedBooking from './components/ConfirmedBooking';
 import './App.css';
 
 function App() {
+  const [isConfirmed, setIsConfirmed] = useState(false);
+  const [bookingDetails, setBookingDetails] = useState(null);
+
+  const handleBookingSubmit = (details) => {
+    setBookingDetails(details);
+    setIsConfirmed(true);
+  };
+
+  const handleNewBooking = () => {
+    setIsConfirmed(false);
+    setBookingDetails(null);
+  };
+
   return (
     <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+      <header className="header">
+        <h1>Little Lemon</h1>
+        <p>Chicago's favorite Mediterranean restaurant</p>
       </header>
+
+      {!isConfirmed ? (
+        <BookingForm onSubmit={handleBookingSubmit} />
+      ) : (
+        <ConfirmedBooking 
+          details={bookingDetails} 
+          onNewBooking={handleNewBooking} 
+        />
+      )}
     </div>
   );
 }
